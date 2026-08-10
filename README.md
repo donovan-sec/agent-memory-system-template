@@ -77,8 +77,28 @@ small shared operating memory:
      future person or agent find durable context.
    ```
 
-4. Update the handoff at the end of each substantive session.
-5. Commit memory changes with descriptive messages.
+4. Explicitly ask the agent to save its memory at the end of each substantive
+   session. Agent guidance tells it *how* to update memory, but your prompt
+   makes the update part of the task. Paste this before you wrap up:
+
+   ```text
+   Before you finish, save the durable memory from this session.
+
+   Update the relevant project's HANDOFF.md with current state, completed
+   work, blockers, the exact next action, files changed, and verification
+   status. Append any durable reasoning or decisions to DECISIONS.md. Update
+   MEMORY.md only if a future person or agent needs a new pointer. Keep private
+   data and secrets out of the memory. Show me the diff when you are done.
+   ```
+
+   For an already established workflow, a short version is enough:
+
+   ```text
+   Save the memory before we wrap up. Update the handoff and any durable decisions.
+   ```
+
+5. Review the memory diff, then commit the approved changes with a descriptive
+   message. Do not assume an agent will save memory automatically.
 
 ## Privacy model
 
