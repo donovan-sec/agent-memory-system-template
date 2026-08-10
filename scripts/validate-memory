@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$repo_root"
+
+required=(
+  memory/MEMORY.md
+  memory/PROJECTS
+  templates/HANDOFF.template.md
+  templates/DECISIONS.template.md
+  templates/PROJECT_CONTEXT.template.md
+  docs/PRIVACY_CHECKLIST.md
+)
+
+failed=0
+for path in "${required[@]}"; do
+  if [[ ! -e "$path" ]]; then
+    echo "Missing: $path" >&2
+    failed=1
+  fi
+done
+
+while IFS= read -r -d '' project; do
+  for file in HANDOFF.md DECISIONS.md PROJECT_CONTEXT.md; do
+    if [[ ! -f "$project/$file" ]]; then
+      echo "Missing: $project/$file" >&2
+      failed=1
+    fi
+  done
+done < <(find memory/PROJECTS -mindepth 1 -maxdepth 1 -type d -print0)
+
+if rg --hidden --glob '!.git/**' -n '^(<{7}|={7}|>{7})' memory templates; then
+  echo "Unresolved merge markers found." >&2
+  failed=1
+fi
+
+if ! scripts/secret-scan .; then
+  failed=1
+fi
+
+if [[ "$failed" -ne 0 ]]; then
+  exit 1
+fi
+
+echo "Memory structure validated."
