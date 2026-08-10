@@ -44,11 +44,35 @@ small shared operating memory:
    repository.
 2. Replace the fictional `atlas` example under `memory/PROJECTS/` with your
    project.
-3. Add this instruction to your agent guidance file:
+3. Add the following operating contract to your agent guidance file. For
+   Codex, this can be `AGENTS.md`; adapt it to the equivalent file for other
+   tools.
 
    ```text
-   Read memory/MEMORY.md at the start of every session. For work on a project,
-   read memory/PROJECTS/<project>/HANDOFF.md before changing anything.
+   # Shared project memory
+
+   Before starting work:
+   - Read memory/MEMORY.md.
+   - Identify the relevant project under memory/PROJECTS/.
+   - Read that project's HANDOFF.md first, then DECISIONS.md and
+     PROJECT_CONTEXT.md when their context is relevant.
+   - Treat memory as a fast-start guide, not proof. Verify claims in source,
+     Git history, tests, logs, or the live system before relying on them.
+
+   While working:
+   - Keep the task within the requested scope. Ask before taking an action
+     that changes production data, deployment state, authentication, billing,
+     permissions, or external communications.
+   - Do not put secrets, credentials, personal data, private URLs, or raw
+     production logs in this repository.
+   - Explain important tradeoffs and record durable decisions in DECISIONS.md.
+
+   Before ending a substantive session:
+   - Replace HANDOFF.md with the current focus, completed work, blockers,
+     exact next action, files changed, and verification status.
+   - Append material reasoning to DECISIONS.md. Do not rewrite its history.
+   - Keep MEMORY.md concise. Add or update a pointer only when it helps a
+     future person or agent find durable context.
    ```
 
 4. Update the handoff at the end of each substantive session.
