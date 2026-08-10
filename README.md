@@ -9,6 +9,23 @@ that are auditable in Git and readable by people and agents alike.
 This is a template, not an autonomous agent runtime. It does not call model
 APIs, access your accounts, or deploy software.
 
+## Why I built this
+
+I work with more than one AI coding agent, often across separate sessions.
+That is useful for implementation and review, but it creates a continuity
+problem: important context ends up scattered across chat histories, each new
+session has to rediscover decisions, and handoffs become vague summaries rather
+than a reliable record of what happened and what should happen next.
+
+I wanted something simpler and more durable than another SaaS layer. Git was
+already the source of truth for my work, so I built a lightweight memory layer
+beside it: plain files, readable without a special app, reviewable in a diff,
+and useful to whichever agent or person joins the work next.
+
+This public template contains only fictional examples. The real value is the
+operating pattern: keep current state concise, preserve reasoning separately,
+and make handoffs concrete enough that a fresh session can continue safely.
+
 ## What it solves
 
 An agent may understand a project well during one session and lose that context
