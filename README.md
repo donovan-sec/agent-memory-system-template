@@ -1,3 +1,5 @@
+<img src="assets/agent-memory-system-banner.png" alt="Connected memory documents flowing through a versioned knowledge graph" width="100%">
+
 # Agent Memory System Template
 
 A privacy-first, Git-native template for giving coding agents durable shared context.
