@@ -42,8 +42,11 @@ small shared operating memory:
 
 ## Start here
 
-1. Click **Use this template** or clone this repository into a private Git
-   repository.
+1. Click **Use this template**, then set **your copy** to **Private** before
+   adding any real project context. This public repository is a sanitized
+   example only. Your working memory will eventually contain project strategy,
+   handoffs, and operational context, so it should not be public by default.
+   If you clone instead, create a new private remote before you push it.
 2. Replace the fictional `atlas` example under `memory/PROJECTS/` with your
    project.
 3. Add the following operating contract to your agent guidance file. For
@@ -102,10 +105,12 @@ small shared operating memory:
 
 ## Privacy model
 
-Treat this directory as if it could become public. Do not place secrets,
-credentials, customer data, private URLs, production logs, or sensitive
-personal information in it. Use references to approved secure systems instead
-of copying sensitive values.
+**Make your working copy a private repository.** This public repository is a
+template, not a recommended home for real memory. Privacy does not remove the
+need for care, though: treat every memory entry as potentially shareable and do
+not place secrets, credentials, customer data, private URLs, production logs,
+or sensitive personal information in it. Use references to approved secure
+systems instead of copying sensitive values.
 
 The included `scripts/secret-scan` is a lightweight safety net, not a promise
 that every secret will be caught. Enable repository secret scanning and use a
