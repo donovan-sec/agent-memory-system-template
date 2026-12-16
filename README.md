@@ -5,7 +5,7 @@
 A privacy-first, Git-native template for giving coding agents durable shared context.
 
 It helps separate AI sessions and tools pick up work without re-explaining the
-project every time. The system is deliberately simple: Markdown and JSON files
+project every time. The system is deliberately simple: Markdown files
 that are auditable in Git and readable by people and agents alike.
 
 This is a template, not an autonomous agent runtime. It does not call model
@@ -126,7 +126,7 @@ memory/
     DECISIONS.md               # append-only decision history
     PROJECT_CONTEXT.md         # durable background
 templates/                     # copyable starting points
-scripts/                       # optional validation and run creation helpers
+scripts/                       # optional validation and secret scanning
 docs/PRIVACY_CHECKLIST.md      # review before publishing or sharing
 ```
 
