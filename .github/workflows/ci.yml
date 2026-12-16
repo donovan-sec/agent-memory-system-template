@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Script checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install shellcheck and ripgrep
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends shellcheck ripgrep
+
+      - name: Require ripgrep
+        run: command -v rg
+
+      - name: Syntax-check scripts
+        run: |
+          bash -n scripts/secret-scan
+          bash -n scripts/validate-memory
+
+      - name: Lint scripts
+        run: shellcheck scripts/secret-scan scripts/validate-memory
+
+      - name: Validate memory
+        run: scripts/validate-memory
